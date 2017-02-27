@@ -34,11 +34,11 @@ The general format of an input file is
 The "simulation" tag is the root tag and shall always be present. Additionally, all contexts can be used in an application-specific super-context. The settings will then only be applied to the particular (sub)-solver.
 
 ### Available contexts
--   [The &lt;adaptive&gt; context](/IFEM_settings_adaptive "wikilink")
--   [The &lt;boundaryconditions&gt; context](/IFEM_settings_bc "wikilink")
--   [The &lt;discretization&gt; context](/IFEM_settings_discretization "wikilink")
--   [The &lt;eigensolver&gt; context](/IFEM_settings_eigen_solver "wikilink")
--   [The &lt;geometry&gt; context](/IFEM_settings_geometry "wikilink")
--   [The &lt;linearsolver&gt; context](/IFEM_settings_linear_solver "wikilink")
--   [The &lt;nonlinearsolver&gt; context](/IFEM_settings_nonlinear_solver "wikilink")
--   [The &lt;postprocessing&gt; context](/IFEM_settings_postprocessing "wikilink")
+- [The &lt;adaptive&gt; context](https://github.com/akva2/IFEM/wiki/Adaptive--input-context)
+- [The &lt;boundaryconditions&gt; context](https://github.com/akva2/IFEM/wiki/Boundaryconditions-context)
+- [The &lt;discretization&gt; context](https://github.com/akva2/IFEM/wiki/Discretization-context)
+- [The &lt;eigensolver&gt; context](https://github.com/akva2/IFEM/wiki/Eigensolver-context)
+- [The &lt;geometry&gt; context](https://github.com/akva2/IFEM/wiki/Geometry-context)
+- [The &lt;linearsolver&gt; context](https://github.com/akva2/IFEM/wiki/Linearsolver-context)
+- [The &lt;nonlinearsolver&gt; context](https://github.com/akva2/IFEM/wiki/Nonlinearsolver-context)
+- [The &lt;postprocessing&gt; context](https://github.com/akva2/IFEM/wiki/Postprocessing-context)
