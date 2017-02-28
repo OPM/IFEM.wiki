@@ -130,4 +130,6 @@ Example:
 </topologysets>
 ```
 
-The convention for the topology entities in 2D: [center|The 2D topology entities](/File:2D-entities.png "wikilink") The convention for the topology entities in 3D: [center|The 3D topology entities](/File:3D-entities.png "wikilink")
+The convention for the topology entities in 2D: ![The 2D topology entities](https://github.com/akva2/IFEM/raw/wiki/doc/wiki/2D-entities.png)
+
+The convention for the topology entities in 3D: ![The 3D topology entities](https://github.com/akva2/IFEM/raw/wiki/doc/wiki/3D-entities.png)
