@@ -1,10 +1,24 @@
-The &lt;adaptive&gt; context
-======================
+## The _adaptive_ context
 
 The &lt;adaptive&gt; context is used for everything related to adaptive simulations.
 
-&lt;maxstep&gt;
----------
+**Example:**
+``` xml
+  <adaptive>
+    <maxstep>3</maxstep>
+    <beta type="truebeta">7</beta>
+    <maxdof>10000</maxdof>
+    <errtol>0.000001</errtol>
+    <knot_mult>1</knot_mult>
+    <scheme>isotropic_function</scheme>
+    <use_norm>1</use_norm>
+    <use_sub_norm>1</use_sub_norm>
+    <store_eps_mesh/>
+    <test_linear_independence/>
+  </adaptive>
+```
+
+### maxstep
 Termination criterium. The maximum number of adaptive steps to perform.
 -   Attributes: None
 -   Value: The maximum number of steps to perform
@@ -14,8 +28,7 @@ Example:
 <maxstep>10</maxstep>
 ```
 
-&lt;maxdof&gt;
---------
+### maxdof
 Termination criterium. The maximum number of degrees of freedom to allow in model.
 -   Attributes: None
 -   Value: The number of degrees of freedom
@@ -25,8 +38,7 @@ Example:
 <maxdof>10000</maxdof>
 ```
 
-&lt;errtol&gt;
---------
+### errtol
 Termination criterium. The error tolerance used (when analytic solution is available). Measured in percentage.
 -   Attributes: None
 -   Value: The error tolerance
@@ -36,12 +48,11 @@ Example:
 <errtol>0.00001</errtol>
 ```
 
-&lt;beta&gt;
-------
+### beta
 How many elements shall be refined in each iteration. Measured in percentage. There are 3 variations on this:
 -   **Elements**: Tags the beta percent elements with largest error and refines these as according to the selected scheme.
--   **Threashold**: Tags all elements with error larger than beta\*max{err} and refines these according to the selected scheme.
--   **TrueBeta**: The growth rate of the number of basis functions in the solution space measured in percentage. I.e. if you have n DOF's at iteration i, you will have (at least) n\*(1+beta/100) functions at iteration i+1. Note that beta is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOF's and elements is very dependent on the refinement scheme and knot multiplicity.
+-   **Threashold**: Tags all elements with error larger than beta times max{err} and refines these according to the selected scheme.
+-   **TrueBeta**: The growth rate of the number of basis functions in the solution space measured in percentage. I.e. if you have n DOF's at iteration i, you will have (at least) n(1+beta/100) functions at iteration i+1. Note that beta is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOF's and elements is very dependent on the refinement scheme and knot multiplicity.
 -   Attributes: Type (truebeta, threashold or none)
 -   Value: The percentage
 
@@ -51,23 +62,9 @@ Example:
 <beta type="truebeta">10</beta>
 <beta type="threashold">50</beta>
 ```
-&lt;symmetry&gt;
-----------
-For symmetric problems, i.e. when we expect the mesh to be symmetric. The refinement scheme will always refine a number of elements which is a multiple of the symmetry-value.
 
-**This is deprecated**. It is possible to set the value, but it is not used for anything.
-
--   Attributes: None
--   Value: The number symmetry axes.
-
-Example:
-``` xml
-<symmetry>2</symmetry>
-```
-
-&lt;knot_mult&gt;
------------
-Knot multiplicity. All inserted meshlines will have this multiplicity. The continuity across meshlines is given as C^{p-m}, where p is the polynomial degree of the spline and m is the multiplicity of the line
+### knot_mult
+Knot multiplicity. All inserted meshlines will have this multiplicity. The continuity across meshlines is given as <img src="http://mathurl.com/hr3d6ot.png" width="48">, where p is the polynomial degree of the spline and m is the multiplicity of the line
 -   Attributes: None
 -   Value: The meshline multiplicity
 
@@ -76,8 +73,7 @@ Example:
 <knot_mult>1</knot_mult>
 ```
 
-&lt;store_eps_mesh&gt;
-----------------
+### store_eps_mesh
 Output the mesh to a EPS file for inspection or publication. Stores 4 files for each iteration
 
 -   param_mesh_XXX.eps - all meshlines (elements) in the parametric space
@@ -92,8 +88,8 @@ Example:
 ``` xml
 <store_eps_mesh/>
 ```
-&lt;test_linear_independence&gt;
---------------------------
+
+### test_linear_independence
 Check that the obtained LR spline space satisifies the linear independence requirement. This is done through rational integer arithmetics and a dense matrix of size DOF x N, where N is the number of basis function in the tensor product expansion of the LR spline. **Warning**: Costly operation, and high memory consumption (max 3000-4000 DOF using 4GB RAM machines)!
 -   Attributes: None
 -   Value: None
@@ -103,8 +99,7 @@ Example:
 <test_linear_independence/>
 ```
 
-&lt;scheme&gt;
---------
+### scheme
 The refinement scheme to use. Fullspan will refine all functions with support on an element, minspan will refine only one, and isotropic_function will ensure isotropic elements by refining a net for each refined basis function. Complete description of the schemes in LR paper.
 Postprocessing of mesh is available in three variations. Setting the maximum number of T-joints (or hanging nodes) on each element. Meshlines will be extended until all elements satisfy this. Max aspect ratio is defined as the ratio of the height to width of each element (as measured in the parametric space!). Gaps are defined as an element with a T-joint on each side but lacking the meshline connecting these.
 -   Attributes: maxAspectRatio, maxTjoints, closeGaps
@@ -117,8 +112,7 @@ Example:
 <scheme maxTjoints="1" closeGaps="True" value="isotropic_function"/>
 ```
 
-&lt;use_norm&gt;
-----------
+### use_norm
 Index of the element norm to use for refinement. Value 0 will use analytic solution (if present) and any other value, will use the projection technique listed in the postprocessing tag.
 -   Attributes: None
 -   Value: The index of the element norm to use.
@@ -126,3 +120,14 @@ Index of the element norm to use for refinement. Value 0 will use analytic solut
 Example:
 ``` xml
 <use_norm>?</use_norm>
+```
+
+### use_sub_norm
+Index of the element sub norm to use for refinement.
+-   Attributes: None
+-   Value: The index of the element subnorm to use.
+
+Example:
+``` xml
+<use_sub_norm>?</use_sub_norm>
+```
