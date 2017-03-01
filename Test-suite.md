@@ -7,12 +7,13 @@ For this reason, IFEM includes a number of helpers to facilitate proper testing.
 
 Basic test
 ----------
-
 The main library, as well as all applications developed at SINTEF Digital using IFEM, has a built-in regression  and unit tests. This will compile and run all tests defined in the 'Test' subfolder of the application. You run this target through
 
 ```bash
-$ make test
+$ make check
 ```
+
+Note that the default 'test' target will only execute tests, but due to limitations in cmake this will not build the tests. The 'check' target was added to builds tests then execute them.
 
 Testing a patch series
 ----------------------
