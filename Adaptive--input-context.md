@@ -105,6 +105,10 @@ Postprocessing of mesh is available in three variations. Setting the maximum num
 -   Attributes: maxAspectRatio, maxTjoints, closeGaps
 -   Value: The scheme (fullspan, minspan, isotropic_function)
 
+|<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-fullspan.png" width=300px"> | <img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-minspan.png" width=300px"> | <img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-structuredmesh.png" width=300px"> |
+| :---: | :---: | :---: |
+| **Fullspan** | **Minspan** | **isotropic_function** |
+
 Example:
 ``` xml
 <scheme>fullspan</scheme>
