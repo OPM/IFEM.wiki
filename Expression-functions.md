@@ -16,7 +16,7 @@ Available mathematical functions
 
 -   sqrt(x)
 -   sin(x), cos(x), tan(x)
--   asin(x), acos(x), atan(x)
+-   asin(x), acos(x), atan(x), atan2(y,x)
 -   sinh(x), cosh(x), tanh(x)
 -   log(x)
 -   ln(x)
