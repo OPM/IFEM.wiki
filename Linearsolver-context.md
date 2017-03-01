@@ -1,14 +1,13 @@
-The &lt;linearsolver&gt; context
+The _linearsolver_ context
 ==========================
 The &lt;linearsolver&gt; context is used to define everything related to linear solvers.
 
--   Attributes:
-` class - Set the class of linear solver (dense, spr, samg, superlu, petsc).`
+Attributes:
+- _class_ - Set the class of linear solver (dense, spr, samg, superlu, petsc).
 
 Most of the tags beneath are only used with a PETSc based solver.
 
-&lt;type&gt;
-------
+### type
 
 Use this to define the linear solver to be used.
 
@@ -20,9 +19,7 @@ Example:
 <type>gmres</type>
 ```
 
-&lt;pc&gt;
-----
-
+### pc
 Use this to define the preconditioner to be used.
 
 -   Attributes: None
@@ -33,36 +30,28 @@ Example:
 <pc>asm</pc>
 ```
 
-&lt;nx&gt; and &lt;ny&gt;
--------------
+### gmres_restart_iterations
+Use this to set the number of arnoldi iterations before restart in the GMRES method.
 
+Example:
+```xml
+<gmres_restart_iterations>50</gmres_restart_iterations>
+```
+
+### asm
 The "asmlu" and "asm" preconditioners operate on subdomains. If nothing is specified, one subdomain per patch is used in serial, and one subdomain per MPI node in parallel. You can override this using these tags. For instance,
 
-``` xml
-  <nx>1</nx>
-  <ny>1</ny>
+```xml
+<asm nx="1" ny="1"/>
 ```
-
 would yield one subdomain per patch, while
-
 ``` xml
-  <nx>2</nx>
-  <ny>2</ny>
+<asm nx="2" ny="2"/>
 ```
 
-would yield 4 subdomains per patch. There is currently no way to have a subdomain consisting of a given number of patches.
+would yield 4 subdomains per process. There is currently no way to have a subdomain consisting of a given number of patches.
 
-&lt;ncomponents&gt;
--------------
-
-When using the 'fieldsplit' preconditioner (Schur block preconditioner for Navier-Stokes solvers), you can use the <ncomponents> tag to set the number of velocity / pressure components.
-
-``` xml
-  <ncomponents>2 1</ncomponents>
-```
-
-&lt;atol&gt;
-------
+### atol
 Use this to specify the absolute tolerance for iterative solvers.
 
 -   Attributes: None
@@ -73,8 +62,7 @@ Example:
 <atol>1.0e-10</atol>
 ```
 
-&lt;rtol&gt;
-------
+### rtol
 Use this to specify the relative tolerance for iterative solvers.
 
 -   Attributes: None
@@ -86,8 +74,7 @@ Example:
 <rtol>1.0e-10</rtol>
 ```
 
-&lt;dtol&gt;
-------
+### dtol
 Use this to specify the divergence tolerance for iterative solvers (how much the residual can grow before process is assumed diverged).
 
 -   Attributes: None
@@ -98,8 +85,7 @@ Example:
 <dtol>1.0e3</dtol>
 ```
 
-&lt;maxits&gt;
---------
+### maxits
 Use this to specify the maximum number of iterations for iterative solvers.
 
 -   Attributes: None
@@ -110,8 +96,7 @@ Example:
 <maxits>1000</maxits>
 ```
 
-&lt;nullspace&gt;
------------
+### nullspace
 Use this if your operator has a null space.
 
 -   Attributes: None
@@ -122,8 +107,7 @@ Example:
 <nullspace>constant</nullspace>
 ```
 
-&lt;package&gt;
----------
+### package
 Use this if you want to use an external solver/preconditioner through PETSc, see the [PETSc documentation](http://www.mcs.anl.gov/petsc/documentation/index.html).
 
 -   Attributes: None
@@ -134,53 +118,65 @@ Example:
 <package>petsc</package>
 ```
 
-&lt;levels&gt;
---------
-Use this to control the number of levels in a multi-level preconditioner such as AMG.
-
--   Attributes: None
--   Value: The number of levels
-
-Example:
-``` xml
-<levels>2</levels>
-```
-
-&lt;overlap&gt;
----------
-Use this to control the overlap in an additive Schwarz preconditioner.
-
--   Attributes: None
--   Value: The number of levels
-
-Example:
-``` xml
-<levels>2</levels>
-```
-
-&lt;hypretype&gt;
------------
-Use this to set the type of preconditioner if you are using one from the HYPRE package.
+### hypre
+Use this to control parameters for the preconditioner if you are using one from the HYPRE package.
 
 -   Attributes: None
 -   Value: The name of the HYPRE preconditioner (pilut, parasails, boomeramg, euclid)
 
 Example:
 ``` xml
-<hypretype>parasails</hypretype>
+<hypre type="parasails"/>
 ```
 
-&lt;dirsmoother&gt;
--------------
-Use this to define a direction smoother for a multigrid method. These are poor man's line smoothers. Reorder the DOFs to let the stretched direction run first. NOTE: You have to have a natural ordering of the DOFs for this to work.
-
--   Attributes:
-` block - The block to apply the smoother to - needed if combined with fieldsplit.`
-`  type  - Smoothing to apply. Typically 'asm'`
-`  order - Reordering of DOFs`
-`* Value: None`
+### multigrid
+Use this to control parameters for multigrid preconditioners.
+- Attributes: smoother, levels, no_smooth, no_fine_smooth, finesmoother, ksp, coarse_solver, max_coarse_size
 
 Example:
-``` xml
-  <dirsmoother block="2" type="asm" order="213"/>
+```xml
+<multigrid smoother="sor" levels="4" finesmoother="asm" ksp="richardson"/>
+```
+
+### block
+Use this to define blocks for schur-type field-split preconditioner (currently only two fields).
+Attributes:
+- _basis_ - Bases block consists of. String with 1,2,3.
+- _components_ - Components from given basis block consists of.
+
+A block either consists of a given number of bases, or a given number of components for a single given basis.
+All relevant tags can then be specified for the block using the xml hierarchy.
+
+To have two blocks, one for each basis, using a SOR preconditioner for the first block
+and a multigrid for the second block (ie a mixed saddle-point problem like Stokes), you would use
+
+```xml
+<block basis="1">
+  <pc>sor</pc>
+</block>
+<block basis="2">
+  <pc>gamg</pc>
+  <multigrid smoother="sor" no_smooth="4"/>
+</block>
+```
+Likewise, to have two blocks, one for velocity and one for pressure, using a SOR preconditioner for the first block
+and an asm preconditioner for the second block (ie a equal-order saddle-point problem like Stokes), you would use
+
+```xml
+<block basis="1" comp="123">
+  <pc>sor</pc>
+</block>
+<block basis="1" comp="4">
+  <pc>gamg</pc>
+  <multigrid smoother="sor" no_smooth="4"/>
+</block>
+```
+
+### schur
+Use this to set the type of the field split/schur complement preconditioner used with multiple blocks.
+Attributes: None
+Value: upper, lower, diagonal
+Example:
+```xml
+<schur>upper</schur>
 ```
