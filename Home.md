@@ -2,7 +2,7 @@
 
 Welcome to the IFEM wiki. Your guide to everything IFEM.
 
-The structure of IFEM is that you have a core library (this repository) and several applications built on top of this. To start using it you will first need to clone and compile the core library followed by either making your own applications or downloading existing ones. The default location to put these applications is in the Apps-folder
+The structure of IFEM is that you have a core library (this repository) and several applications built on top of this. To start using it you will first need to clone and compile the core library followed by either making your own applications or downloading existing ones. The default location to put these applications is in the Apps-folder.
 
 ## IFEM applications
 
@@ -48,7 +48,8 @@ Graphical user-interface to visualize geometry files. Also allows the user to se
 https://github.com/VikingScientist/SplineGUI
 
 ***
-
+## IFEM Background
+- See [About IFEM](About-IFEM "wikilink")
 
 ## Compiling IFEM
 - See [README.md](https://github.com/OPM/IFEM/blob/master/README.md)
