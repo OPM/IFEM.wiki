@@ -32,7 +32,7 @@ Use this to load a geometry from a .g2 file.
 -   Attributes: None
 -   Value: The g2 file
 
-Example:
+**Example:**
 ``` xml
   <patchfile>foo.g2</patchfile>
 ```
@@ -43,7 +43,7 @@ Use this to load node numbering from a .gno file. **Note: this is deprecated.**
 -   Attributes: None
 -   Value: The gno file
 
-Example:
+**Example:**
 ``` xml
 <nodefile>foo.gno</nodefile>
 ```
@@ -57,11 +57,11 @@ on the available number of processes on runtime.
 - Attributes: procs, nperproc
 - Value: &lt;part&gt; tags or None
 
-Simple example:
+**Simple example:**
 ```xml
 <partitioning procs="4" nperproc="1"/>
 ```
-More involved example:
+**More involved example:**
 ``` xml
 <partitioning procs="2">
   <part proc="0" lower="1" upper="3"/>
@@ -75,7 +75,7 @@ A &lt;part&gt; tag specifies a part of a partitioning.
 - _lower_ - First patch on this process.
 - _upper_ - Last patch on this process.
 
-Example:
+**Example:**
 ``` xml
      <part proc="x" lower="y" upper="z"/>
 ```
@@ -92,7 +92,7 @@ Attributes:
 
 Value: If empty, uniform refinement is assumed. Otherwise it contains either the explicit relative knot positions (in range \[0.0,1.0\]), or specification of a graded or biased refinement (see examples below).
 
-Example:
+**Example:**
 ``` xml
   <refine lowerpatch="1" upperpatch="3" u="1" v="2" w="3"/>
   <refine patch="4" dir="1">0.01 0.05 0.10 0.5 0.7</refine>
@@ -115,7 +115,7 @@ Attributes:
 
 Value: None
 
-Example:
+**Example:**
 ``` xml
 <raiseorder lowerpatch="1" upperpatch="3" u="1" v="2" w="3"/>
 ```
@@ -134,13 +134,13 @@ Attributes:
 
 Value: One or more &lt;item&gt; tags
 
-##### item
+#### item
 Attributes:
 - _patch_ - The patch this entity exists on
 
 Value: Space separated list of entities (one indexed).
 
-Example:
+**Example:**
 ``` xml
 <topologysets>
   <set name="Homogenous" type="edge">
@@ -155,9 +155,21 @@ Example:
 </topologysets>
 ```
 
-The convention for the topology entities in 2D: ![The 2D topology entities](https://github.com/akva2/IFEM/raw/wiki/doc/wiki/2D-entities.png)
+The convention for the topology entities in 2D: ![The 2D topology entities](https://github.com/OPM/IFEM/wiki/2D-entities.png)
 
-The convention for the topology entities in 3D: ![The 3D topology entities](https://github.com/akva2/IFEM/raw/wiki/doc/wiki/3D-entities.png)
+The convention for the topology entities in 3D:
+
+**Vertices:**
+
+<img src="https://github.com/OPM/IFEM/wiki/3d-corners.png" width="400px"/>
+
+**Edges:**
+
+<img src="https://github.com/OPM/IFEM/wiki/3d-edges.png" width="400px"/>
+
+**Faces:**
+
+<img src="https://github.com/OPM/IFEM/wiki/3d-faces.png" width="400px"/>
 
 ### topology
 Use this to define the topology of your patch blocks. A topology block consists of one or more &lt;connection&gt; tags.
@@ -179,7 +191,7 @@ A connection tag has several attributes:
 - Attributes: master, midx, slave, sidx, reverse, periodic, basis, dim, orient
 - Values: None
 
-Example:
+**Example:**
 ```xml
 <topology>
   <connection master="1" midx="4" slave="2" sidx="3"/>
