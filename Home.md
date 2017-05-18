@@ -29,21 +29,21 @@ Poisson solvers. Used to model electric potential, temperature distribution and 
 
 https://github.com/OPM/IFEM-Poisson
 
-<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/DipolePoisson.png" width="600px"/>
+<img src="https://github.com/OPM/IFEM/wiki/DipolePoisson.png" width="600px"/>
 
 #### Darcy
 Darcy solvers. Used to model flow in porous media
 
 https://github.com/OPM/IFEM-Darcy
 
-<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/DarcyPipe.png" width="600px"/>
+<img src="https://github.com/OPM/IFEM/wiki/DarcyPipe.png" width="600px"/>
 
 #### Elasticity
 Linear elasticity solvers. Covers a wide range of symmetry-formulations, beam elements, thermal expansions and academic problems with known exact solutions.
 
 https://github.com/OPM/IFEM-Elasticity
 
-<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/PipeJoint-vibration.png" width="600px"/>
+<img src="https://github.com/OPM/IFEM/wiki/PipeJoint-vibration.png" width="600px"/>
 
 #### Poro-Elasticity
 
@@ -57,7 +57,7 @@ Solver for fracture dynamics. This requires the Elasticity application above.
 
 https://github.com/OPM/IFEM-OpenFrac
 
-<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/Fracture.png" width="600px"/>
+<img src="https://github.com/OPM/IFEM/wiki/Fracture.png" width="600px"/>
 
 #### Thermo-Elasticity
 Solver for thermo-elastic problems. This couples the elasticity solver (which is required) with a heat-solver.
@@ -85,7 +85,7 @@ Scripting language to create and manipulate spline objects in python. Very conve
 
 https://github.com/sintefmath/splipy
 
-<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/Geometry.png" width="600px"/>
+<img src="https://github.com/OPM/IFEM/wiki/Geometry.png" width="600px"/>
 
 #### SplineGUI
 
