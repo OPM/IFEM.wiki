@@ -7,7 +7,7 @@ For this reason, IFEM includes a number of helpers to facilitate proper testing.
 
 Basic test
 ----------
-The main library, as well as all applications developed at SINTEF Digital using IFEM, has a built-in regression  and unit tests. This will compile and run all tests defined in the 'Test' subfolder of the application. You run this target through
+The main library, as well as all applications developed at SINTEF Digital using IFEM, has a built-in regression and unit tests. This will compile and run all tests defined in the 'Test' subfolder of the application. You run this target through
 
 ```bash
 $ make check
@@ -77,3 +77,21 @@ include(IFEMTesting)
 add_check_target()
 ```
 at the end of your CMakeLists.txt.
+
+Static code analysis
+------
+The IFEM buildsystem (including the applications) has built-in support to execute static code analysis on the sources.
+
+Two analyzers are supported:
+- cppcheck - if it is installed you are ready to go.
+- clang-check - needs to be installed, and you need to configure with
+```bash
+cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DIFEM_USE_OPENMP=0
+```
+
+You can execute these tests in a build-directory through
+```bash
+ctest -C [analyze|cppcheck|clang-check] -V
+```
+Analyze executes both tools if available, while the other configurations only executes the tests with the named tool.
+Note: Due to the way CTest configurations work, the usual regression and unit tests will also be executed.
