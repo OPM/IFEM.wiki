@@ -6,9 +6,6 @@ The structure of IFEM is that you have a core library (this repository) and seve
 
 ***
 
-## IFEM Background
-- See [About IFEM](About-IFEM "wikilink")
-
 ## Compiling IFEM
 - See [README.md](https://github.com/OPM/IFEM/blob/master/README.md)
 
