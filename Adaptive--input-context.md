@@ -50,17 +50,22 @@ Example:
 
 ### beta
 How many elements shall be refined in each iteration. Measured in percentage. There are 3 variations on this:
--   **Elements**: Tags the beta percent elements with largest error and refines these as according to the selected scheme.
--   **Threashold**: Tags all elements with error larger than beta times max{err} and refines these according to the selected scheme.
+-   **Elements**: (Default) Tags the beta percent elements with largest error and refines these as according to the selected scheme.
+-   **Threshold**: Tags all elements with error larger than beta times max{err} and refines these according to the selected scheme (beta < 100).
+-   **Maximum**: Identical to the above
+-   **Average**: Tags all elements with error larger than beta times avg{err} and refines these according to the selected scheme.
+-   **Minimum**: Tags all elements with error larger than beta times min{err} and refines these according to the selected scheme (beta > 100).
 -   **TrueBeta**: The growth rate of the number of basis functions in the solution space measured in percentage. I.e. if you have n DOF's at iteration i, you will have (at least) n(1+beta/100) functions at iteration i+1. Note that beta is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOF's and elements is very dependent on the refinement scheme and knot multiplicity.
--   Attributes: Type (truebeta, threashold or none)
+-   Attributes: Type (truebeta, threshold, maximum, average, minimum or none)
 -   Value: The percentage
 
 Example:
 ``` xml
 <beta>10</beta>
 <beta type="truebeta">10</beta>
-<beta type="threashold">50</beta>
+<beta type="threshold">50</beta>
+<beta type="average">100</beta>
+<beta type="minimum">200</beta>
 ```
 
 ### knot_mult
@@ -105,7 +110,7 @@ Postprocessing of mesh is available in three variations. Setting the maximum num
 -   Attributes: maxAspectRatio, maxTjoints, closeGaps
 -   Value: The scheme (fullspan, minspan, isotropic_function)
 
-|<img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-fullspan.png" width=300px"> | <img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-minspan.png" width=300px"> | <img src="https://github.com/akva2/IFEM/raw/wiki/doc/wiki/refinement-strategies-structuredmesh.png" width=300px"> |
+|<img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-fullspan.png" width="300px"> | <img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-minspan.png" width="300px"> | <img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-structuredmesh.png" width="300px"> |
 | :---: | :---: | :---: |
 | **Fullspan** | **Minspan** | **isotropic_function** |
 
