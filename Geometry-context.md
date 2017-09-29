@@ -7,11 +7,16 @@ The geometry generated can be controlled through a number of attributes.
 
 Attributes:
 - _rational_ - True to use a rational basis.
-- _sets_ - True to generate default topology sets.
 - _X0_ - Lower left corner of geometry X0.
 - _L_ - Length of line. Only used in 1D.
 - _scale_ - Scale for geometry
 - _Lx_, _Ly_, _Lz_ - Length in the respective directions.
+- _sets_ - True to generate default topology sets, these are then used in [boundaryconditions](https://github.com/OPM/IFEM/wiki/Boundaryconditions-context):
+   - _Boundary_ (All 6 boundary Faces (volume models) or 4 boundary edges (surface models))
+   - _Corners_ (All 8 (volume models) or 4 (surface models) corner vertices)
+   - _EdgeX_ (X=1..12, one of the 1D-edges. 4 edges for surface models, 12 edges for volume models)
+   - _FaceX_ (X=1..6, one of the 6 boundary faces (volume models only))
+   - _VertexX_ (X=1..8, one of the corner vertices)
 
 **Example:**
 ```xml
