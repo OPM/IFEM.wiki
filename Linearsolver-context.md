@@ -3,7 +3,8 @@ The _linearsolver_ context
 The &lt;linearsolver&gt; context is used to define everything related to linear solvers.
 
 Attributes:
-- _class_ - Set the class of linear solver (dense, spr, samg, superlu, petsc).
+- _class_ - Set the class of linear solver (dense, spr, samg, superlu, petsc).
+- _l2class_ - Set the class of linear solver used for (L2-)projection methods (superlu, petsc).
 
 Most of the tags beneath are only used with a PETSc based solver.
 
