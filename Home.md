@@ -17,6 +17,9 @@ The structure of IFEM is that you have a core library (this repository) and seve
 ## Developing in IFEM
 -   [Regression testing in IFEM](Test-suite "wikilink")
 
+## Authors
+- [The responsible parties](People "wikilink")
+
 ***
 
 ## IFEM applications
