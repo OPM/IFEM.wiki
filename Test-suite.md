@@ -78,6 +78,29 @@ add_check_target()
 ```
 at the end of your CMakeLists.txt.
 
+Adding a VTF regression test
+------------
+You can add a test for verifying that the contents of a VTF file is correct.
+First you need to install a comparison tool on your machine, https://github.com/TheBB/vtfls
+
+Adding a VTF regression test is fairly simple. It consists of two steps:
+
+-   Create a .vreg file. A .vreg file is a simple text file on the format
+
+```
+|                                  |
+|----------------------------------|
+| params to program
+ <blank line>
+ output from vtfls program to check for  |
+```
+
+-   Add it to the CTest tests. This is done through CMakeLists.txt, example entry
+
+```cmake
+ifem_add_vtf_test(${TESTFILE} ${APPLICATION})
+```
+
 Static code analysis
 ------
 The IFEM buildsystem (including the applications) has built-in support to execute static code analysis on the sources.
