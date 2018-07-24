@@ -11,13 +11,14 @@ Set the format of the VTF output.
 ` nviz - The number of visualization points over each knot-span (uniformly distributed)`
 `        in the output. Applies to all parameter directions.`
 ` nu, nv, nw - The number of visualization points in the given parameter direction.`
+`file  - The file to write`
 
 -   Value: The type of VTF file to output to (binary, ascii).
 
 Example:
 ``` xml
 <vtfformat nviz="5">ascii</vtfformat>
-<vtfformat nu="3" nv="5">binary</vtfformat>
+<vtfformat nu="3" nv="5" file="foo.vtf">binary</vtfformat>
 ```
 
 &lt;stride&gt;
