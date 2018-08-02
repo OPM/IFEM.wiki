@@ -20,7 +20,10 @@ When you utilize distributed memory parallelization through PETSc, a patch is th
   <part proc="1" lower="4" upper="6"/>
 </partitioning>
 ```
-
+or the shorter form
+```xml
+<partitioning procs="2" nperproc="3"/>
+```
 Here procs is the number of processes, proc indicates the particular rank in the process (0 indexed), while lower and upper are lower and upper patch bounds (1 indexed). Here we have 6 patches in total, divided among 2 processes each holding 3 patches.
 
 You can have several such blocks corresponding to different amount of processes. The appropriate one will be chosen by the system.
