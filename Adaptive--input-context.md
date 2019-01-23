@@ -56,6 +56,7 @@ How many elements shall be refined in each iteration. Measured in percentage. Th
 -   **Average**: Tags all elements with error larger than beta times avg{err} and refines these according to the selected scheme.
 -   **Minimum**: Tags all elements with error larger than beta times min{err} and refines these according to the selected scheme (beta > 100).
 -   **TrueBeta**: The growth rate of the number of basis functions in the solution space measured in percentage. I.e. if you have n DOF's at iteration i, you will have (at least) n(1+beta/100) functions at iteration i+1. Note that beta is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOF's and elements is very dependent on the refinement scheme and knot multiplicity.
+-   **Symmetrized**: Same as none except symmetry is attempted enforced by selecting all functions that has the same error as the last function that was initially selected.
 -   Attributes: Type (truebeta, threshold, maximum, average, minimum or none)
 -   Value: The percentage
 
