@@ -1,19 +1,15 @@
-The &lt;postprocessing&gt; context
-============================
-The &lt;postprocessing&gt; context is for everything related to postprocessing and data output.
+The **&lt;postprocessing&gt;** context is for everything related to postprocessing and data output. It can have the following sub-contexts:
 
 &lt;vtfformat&gt;
 -----------
 Set the format of the VTF output.
 
--   Attributes:
+Attributes:
+- _nviz_ - The number of visualization points over each knot-span (uniformly distributed) in the output. Applies to all parameter directions. The default is 2 (only the end points).
+- _nu_, _nv_, _nw_ - The number of visualization points in the given parameter direction.
+- _file_ - The file to write. If not specified, it will equal the input file name with extension _.vtf_
 
-` nviz - The number of visualization points over each knot-span (uniformly distributed)`
-`        in the output. Applies to all parameter directions.`
-` nu, nv, nw - The number of visualization points in the given parameter direction.`
-`file  - The file to write`
-
--   Value: The type of VTF file to output to (binary, ascii).
+Value: The type of VTF file to output to (_binary_ or _ascii_).
 
 Example:
 ``` xml
@@ -25,11 +21,10 @@ Example:
 --------
 The stride of the data output.
 
--   Attributes:
+Attributes:
+- _dt_ - Use this to dump at a given time interval, rather than every _n_ step.
 
-` dt - Use this to dump at a given time interval, rather than every n steps.`
-
--   Value: The number of time steps between data output. Ignored if dt is specified.
+Value: The number of time steps _n_ between data output. Ignored if _dt_ is specified.
 
 Example:
 ``` xml
@@ -41,8 +36,9 @@ Example:
 ------
 Use this to output to a HDF5 file.
 
--   Attributes: None
--   Value: The name of the HDF5 file if given. If blank, the default HDF5 name is given (input file with .xinp replaced with .hdf5)
+Attributes: None
+
+Value: The name of the HDF5 file. If blank, the default HDF5 name is given (input file name with _.xinp_ replaced by _.hdf5_)
 
 Example:
 ``` xml
@@ -50,20 +46,71 @@ Example:
 <hdf5>foo.hdf5</hdf5>
 ```
 
+&lt;resultpoints&gt;
+--------------
+Use this to output values at specified points of interest to console.
+
+Attributes: None
+
+Value: One or more &lt;point&gt; tags.
+A &lt;point&gt; tag has the following available attributes (and no value):
+- _patch_ - 1-based index of the patch the point belongs to
+- _u_, _v_, _w_ - The parameter values for the point
+
+Example:
+``` xml
+<resultpoints>
+  <point patch="1" u="0" v="0.1" w="0.3"/>
+  <point patch="2" u="0" v="0.1"/>
+</resultpoints>
+```
+control points.
+
+&lt;dump_lhs_matrix&gt;
+-----------------
+
+Use this to save the left hand side matrix to file for inspection.
+
+Attributes:
+- _step_ - Dump at the given step
+- _format_ - The format of the dump file (m = Matlab)
+
+Value: Name of the file to dump to
+
+Example:
+``` xml
+<dump_lhs_matrix step="1" format="m">mydump.m</dump_lhs_matrix>
+```
+
+&lt;dump_rhs_vector&gt;
+-----------------
+Use this to save the right hand side vector to file for inspection.
+
+Attributes:
+- _step_ - Dump at the given step
+- _format_ - The format of the dump file (m = Matlab)
+
+Value: Name of the file to dump to
+
+Example:
+``` xml
+<dump_rhs_vector step="1" format="m">mydump.m</dump_rhs_vector>
+```
+
 &lt;projection&gt;
 ------------
-Use this to set the projection schemes used (used for recovered fields and adaptive simulations).
+Use this to set the projection schemes to use for field recovery and adaptive simulations.
 
--   Attributes: None
--   Value: One or more tags
+Attributes: None
 
-` `<Global>` - global Greville point projection`
-` `<DGL2>` - discrete global L2-projection`
-` `<CGL2>` - continuous global L2-projection`
-` `<scr>` - super recovery projection`
-` `<vdsa>` - variational diminishing spline approximation projection`
-` `<quasi>` - quasi-interpolation projection`
-` `<lsq>` - Least squares projection`
+Value: One or more of the following tags:
+- &lt;global&gt; - global Greville point projection
+- &lt;DGL2&gt; - discrete global L2-projection
+- &lt;CGL2&gt; - continuous global L2-projection
+- &lt;scr&gt; - superconvergent recovery projection
+- &lt;vdsa&gt; - variational diminishing spline approximation projection
+- &lt;quasi&gt; - quasi-interpolation projection
+- &lt;lsq&gt; - Least squares projection
 
 Example:
 ``` xml
@@ -73,22 +120,23 @@ Example:
 </projection>
 ```
 
-Background:
-We may classify the techniques into local and global approximation methods [1]:
+### Background
+We may classify the projection techniques into local and global approximation methods [1]:
 
-**Global methods** like
--   &lt;Global&gt; - global Greville point projection, and
--   &lt;lsq&gt; - least squares projection
+Global methods, like
+- &lt;global&gt; - global Greville point projection, and
+- &lt;lsq&gt; - least squares projection
 
 are methods where we have to solve a system of linear equations to compute the B-spline coefficients for given data. For these methods the B-spline coefficients depend on all initial data points.
 
-**Local methods** like
--   &lt;vdsa&gt; - variational diminishing spline approximation projection, and
--   &lt;quasi&gt; - quasi-interpolation projection,
+Local methods, like
+- &lt;vdsa&gt; - variational diminishing spline approximation projection, and
+- &lt;quasi&gt; - quasi-interpolation projection
 
-where the value of the coefficients is directly given in terms of given values of the function which has to be interpolated. Here, the B-spline coefficients depend only on neighbouring points of the support of the corresponding B-spline.
+where the value of the coefficients is directly given in terms of given values of the function which has to be interpolated. Here, the B-spline coefficients depend only on neighboring points of the support of the corresponding B-spline.
 
 Comparison between these four projection methods:
+**TODO: the formatting of the below needs to be fixed!**
 <center>
 [<File:ComparisonProjectionMethods.png>](/File:ComparisonProjectionMethods.png "wikilink")
 
@@ -142,10 +190,10 @@ where \(A\) and \(b\) have components
 
 The expression that is minimized is a sum of the squares of the errors at each data point, weighted by the numbers \(w_i\) which are called weights.
 
--   *Projection:* The least-square procedure defines \(u\) by minimising the \(L_2\)-norm
+-   *Projection:* The least-square procedure defines \(u\) by minimizing the \(L_2\)-norm
 \(\min_{\tilde{u} \in S}\|u(x) - u^h(x)\|_{L_2}\)
 
-this results in the minimisation of the following integral
+this results in the minimization of the following integral
 
 \(\min \frac{1}{2}\int\limits_{\Omega} (u(x) - u^h(x))^2 dx.\)
 
@@ -178,7 +226,7 @@ are evaluated at the respective Gauss points. In stead of using the Greville poi
 on the interval \(I\). Set \(j\) of the global solution and \(c_j = b_j\). Iterate until
 
 \(P f = \sum\limits^n_{j=1} c_j N_{j,p}.\)
--   *Projection:* We choose as a local approximation method a (p+1)-point \(p\)-quasi-interpolant. Our starting point is a spline space of degree \(p\) based on a \(p+1\)-regular knot vector with distinct interior knots. The support of the B-spline \(N_j\) is \([ \xi_j, \xi_{j+(p+1)}]\), and we choose our local interval as \(I = [ \xi_{j+1}, \xi_{j+p} ]\). For the projection we evaluate again at the respective Greville points in each interval and solve a system of linear equations as in the global case, but here is this system solved only over a sub-intervall of the entire approximation area.
+-   *Projection:* We choose as a local approximation method a (p+1)-point \(p\)-quasi-interpolant. Our starting point is a spline space of degree \(p\) based on a \(p+1\)-regular knot vector with distinct interior knots. The support of the B-spline \(N_j\) is \([ \xi_j, \xi_{j+(p+1)}]\), and we choose our local interval as \(I = [ \xi_{j+1}, \xi_{j+p} ]\). For the projection we evaluate again at the respective Greville points in each interval and solve a system of linear equations as in the global case, but here is this system solved only over a sub-interval of the entire approximation area.
 
 **Local Variation Diminishing Spline Approximation <vdsa>**
 
@@ -186,7 +234,7 @@ on the interval \(I\). Set \(j\) of the global solution and \(c_j = b_j\). Itera
 
 \((Vf)(x) = \sum\limits^n_{j=1} f(\xi_j^\ast) N_{j,p}(x).\)
 
-of degree \(p\) of \(f\) on the knot vector \(\Xi\), where \(\xi_j^\ast\), \(j=1,...,n\) the Greville abscissae.
+of degree \(p\) of \(f\) on the knot vector \(\Xi\), where \(\xi_j^\ast\), \(j=1,...,n\) the Greville abscissa.
 
 This approximation method has a shape-preserving property.
 
@@ -194,60 +242,6 @@ This approximation method has a shape-preserving property.
 
 \((Vb)(\xi) = \sum\limits^n_{j=1} N_{j,p}(x) b^\ast_j.\)
 
-the approximation \(Vb(\xi)\) belongs then to the spline space \(\mathbb{S}_{p,\Xi}\). By using this method no system of equations has to be solved, like in all the other projction methods. Evaluated function values are directly used as control points.
-
-&lt;dump_lhs_matrix&gt;
------------------
-
-Use this to save the left hand side matrix to file for inspection.
-
--   Attributes:
-
-` step - Dump at the given step`
-` format - The format of the dump file (m = Matlab)`
-
--   Value: Name of the file to dump to
-
-Example:
-``` xml
-<dump_lhs_matrix step="1" format="m">mydump.m</dump_lhs_matrix>
-```
-
-&lt;dump_rhs_vector&gt;
------------------
-Use this to save the right hand side vector to file for inspection.
-
--   Attributes:
-
-` step - Dump at the given step`
-` format - The format of the dump file (m = Matlab)`
-
--   Value: Name of the file to dump to
-
-Example:
-``` xml
-<dump_rhs_vector step="1" format="m">mydump.m</dump_rhs_vector>
-```
-
-&lt;resultpoints&gt;
---------------
-Use this to output values for points of interest to screen.
-
--   Attributes: None
--   Value: One or more <point> tags.
-
-` A `<point>` tag is of the format:`
-` * Available attributes:`
-`   patch - The patch the point belongs to`
-`   u, v, w - The parameter values for the point.`
-` * Value: None`
-
-Example:
-``` xml
-<resultpoints>
-  <point patch="1" u="0" v="0.1" w="0.3"/>
-  <point patch="2" u="0" v="0.1"/>
-</resultpoints>
-```
+the approximation \(Vb(\xi)\) belongs then to the spline space \(\mathbb{S}_{p,\Xi}\). By using this method no system of equations has to be solved, like in all the other projection methods. Evaluated function values are directly used as control points.
 
 [1] LycheMoerkenSplineMetoder2011
