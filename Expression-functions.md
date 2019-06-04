@@ -6,10 +6,10 @@ IFEM allows for specification of boundary conditions, analytic solutions and num
 Available variables
 -------------------
 
--   x - The x coordinate in evaluation point
--   y - The y coordinate in evaluation point
--   z - The z coordinate in evaluation point
--   t - The t (time) level
+- x - The _x_-coordinate in evaluation point
+- y - The _y_-coordinate in evaluation point
+- z - The _z_-coordinate in evaluation point
+- t - The physical time _t_
 
 Available mathematical functions
 --------------------------------
@@ -31,8 +31,8 @@ Available mathematical functions
 Available commonly used constants
 ---------------------------------
 
--   PI - \(\pi\)
--   E - The base of the natural logarithm
+- PI - The value of &pi;
+- E - The base _e_ of the natural logarithm
 
 Available logical constructs
 ----------------------------
