@@ -1,6 +1,4 @@
-## The _adaptive_ context
-
-The &lt;adaptive&gt; context is used for everything related to adaptive simulations.
+The **&lt;adaptive&gt;** context is used for everything related to adaptive simulations.
 
 **Example:**
 ``` xml
