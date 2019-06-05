@@ -1,6 +1,3 @@
-The **&lt;adaptive&gt;** context is used for everything related to adaptive simulations.
-
-**Example:**
 ``` xml
   <adaptive>
     <maxstep>3</maxstep>
@@ -16,10 +13,14 @@ The **&lt;adaptive&gt;** context is used for everything related to adaptive simu
   </adaptive>
 ```
 
+The **&lt;adaptive&gt;** context is used for everything related to adaptive simulations. It can have the following sub-contexts:
+
 ### maxstep
-Termination criterium. The maximum number of adaptive steps to perform.
--   Attributes: None
--   Value: The maximum number of steps to perform
+Termination criterion. The maximum number of adaptive steps to perform.
+
+Attributes: None
+
+Value: The maximum number of steps to perform.
 
 Example:
 ``` xml
@@ -27,9 +28,11 @@ Example:
 ```
 
 ### maxdof
-Termination criterium. The maximum number of degrees of freedom to allow in model.
--   Attributes: None
--   Value: The number of degrees of freedom
+Termination criterion. The maximum number of degrees of freedom to allow in model.
+
+Attributes: None
+
+Value: The number of degrees of freedom.
 
 Example:
 ``` xml
@@ -37,9 +40,11 @@ Example:
 ```
 
 ### errtol
-Termination criterium. The error tolerance used (when analytic solution is available). Measured in percentage.
--   Attributes: None
--   Value: The error tolerance
+Termination criterion. The error tolerance measured in percentage.
+
+Attributes: None
+
+Value: The error tolerance.
 
 Example:
 ``` xml
@@ -47,16 +52,19 @@ Example:
 ```
 
 ### beta
-How many elements shall be refined in each iteration. Measured in percentage. There are 3 variations on this:
--   **Elements**: (Default) Tags the beta percent elements with largest error and refines these as according to the selected scheme.
--   **Threshold**: Tags all elements with error larger than beta times max{err} and refines these according to the selected scheme (beta < 100).
--   **Maximum**: Identical to the above
--   **Average**: Tags all elements with error larger than beta times avg{err} and refines these according to the selected scheme.
--   **Minimum**: Tags all elements with error larger than beta times min{err} and refines these according to the selected scheme (beta > 100).
--   **TrueBeta**: The growth rate of the number of basis functions in the solution space measured in percentage. I.e. if you have n DOF's at iteration i, you will have (at least) n(1+beta/100) functions at iteration i+1. Note that beta is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOF's and elements is very dependent on the refinement scheme and knot multiplicity.
--   **Symmetrized**: Same as none except symmetry is attempted enforced by selecting all functions that has the same error as the last function that was initially selected.
--   Attributes: Type (truebeta, threshold, maximum, average, minimum or none)
--   Value: The percentage
+How many elements shall be refined in each iteration. Measured in percentage.
+
+Attributes: _type_ - How to interpret the specified &beta; value. There are 7 variations on this:
+- "none" : Tags the &beta; percent elements with largest error and refines these as according to the selected scheme (this is the default).
+- "threshold" : Tags all elements with error larger than &beta; times max{err} and refines these according to the selected scheme (&beta;&lt;100).
+- "maximum" : Same as "threshold".
+- "average" : Tags all elements with error larger than beta times avg{err} and refines these according to the selected scheme.
+- "minimum" : Tags all elements with error larger than beta times min{err} and refines these according to the selected scheme (&beta;&gt;100).
+- "truebeta" : The growth rate of the number of basis functions in the solution space measured in percentage. That is, if you have _n_ DOFs at iteration _i_, you will have (at least) _n_(1+&beta;/100) functions at iteration _i_+1. Note that &beta; is not the number of elements to be refined as this makes convergence plots impossible to compare since the ratio between DOFs and elements is very dependent on the refinement scheme and knot multiplicity.
+- "dorfel" : Use Dorfel's strategy.
+- "symmetrized" : Same as "none" except symmetry is attempted enforced by selecting all functions that have the same error as the last function that was initially selected.
+
+Value: The percentage &beta;.
 
 Example:
 ``` xml
@@ -68,35 +76,50 @@ Example:
 ```
 
 ### knot_mult
-Knot multiplicity. All inserted meshlines will have this multiplicity. The continuity across meshlines is given as <img src="http://mathurl.com/hr3d6ot.png" width="48">, where p is the polynomial degree of the spline and m is the multiplicity of the line
--   Attributes: None
--   Value: The meshline multiplicity
+Knot multiplicity. All inserted mesh lines will have this multiplicity. The continuity across mesh lines is given as <img src="http://mathurl.com/hr3d6ot.png" width="48">, where _p_ is the polynomial degree of the spline and _m_ is the multiplicity of the line.
+
+Attributes: None
+
+Value: The mesh line multiplicity.
 
 Example:
 ``` xml
 <knot_mult>1</knot_mult>
 ```
 
-### store_eps_mesh
-Output the mesh to a EPS file for inspection or publication. Stores 4 files for each iteration
+### store_mesh
+Output the mesh to files for inspection or publication. Up to 5 files can be stored for each adaptive step.
 
--   param_mesh_XXX.eps - all meshlines (elements) in the parametric space
--   physical_mesh_XXX.eps - all meshlines (elements) mapped to the physical space
--   param_dot_mesh_XXX.eps - meshlines in parametric space, and each basis function marked with a yellow dot at its greville point
--   physical_dot_mesh_XXX.eps - meshlines in physical space and each control point marked with a grey dot at its coordinates.
-where XXX is the iteration step.
--   Attributes: None
--   Value: None
+Attribute: _type_ - defines which file(s) to write for each adaptive step.
+The value is considered as a binary number where each 2-based digit have the following interpretation:
+- 1 - Write _NAME_XXX.lr_ containing the entire model (all patches in the same file). This is the default value.
+- 2 - Write _PATCH_param_NAME_XXX.eps_, one postscript file for each patch with all mesh lines (elements) in the parametric space
+- 4 - Write _PATCH_physical_NAME_XXX.eps_, one postscript file for each patch with all mesh lines (elements) mapped to the physical space
+- 8 - Write _PATCH_param_dot_NAME_XXX.eps_, one postscript file for each patch with mesh lines in parametric space, and each basis function marked with a yellow dot at its Greville point
+- 16 - Write _PATCH_physical_dot_NAME_XXX.eps_, one postscript file for each patch with mesh lines in physical space and each control point marked with a grey dot at its coordinates
+
+In the above, _XXX_ is the adaptive step number and _PATCH_ is the one-based patch index. For single-patch models, the _PATCH_ prefix is omitted.
+
+Value: The base name of the the files (_NAME_ above).
 
 Example:
 ``` xml
-<store_eps_mesh/>
+<store_mesh>domain</store_mesh>
+<store_mesh type="16">domain</store_mesh>
+```
+
+### store_eps_mesh
+Outputs all available mesh postscript file types. Equivalent to
+``` xml
+<store_mesh type="30">mesh</store_mesh>
 ```
 
 ### test_linear_independence
-Check that the obtained LR spline space satisifies the linear independence requirement. This is done through rational integer arithmetics and a dense matrix of size DOF x N, where N is the number of basis function in the tensor product expansion of the LR spline. **Warning**: Costly operation, and high memory consumption (max 3000-4000 DOF using 4GB RAM machines)!
--   Attributes: None
--   Value: None
+Check that the obtained LR spline space satisfies the linear independence requirement. This is done through rational integer arithmetics and a dense matrix of size DOF x N, where N is the number of basis function in the tensor product expansion of the LR spline. **Warning**: Costly operation, and high memory consumption (max 3000-4000 DOF using 4GB RAM machines)!
+
+Attributes: None
+
+Value: None
 
 Example:
 ``` xml
@@ -104,38 +127,49 @@ Example:
 ```
 
 ### scheme
-The refinement scheme to use. Fullspan will refine all functions with support on an element, minspan will refine only one, and isotropic_function will ensure isotropic elements by refining a net for each refined basis function. Complete description of the schemes in LR paper.
-Postprocessing of mesh is available in three variations. Setting the maximum number of T-joints (or hanging nodes) on each element. Meshlines will be extended until all elements satisfy this. Max aspect ratio is defined as the ratio of the height to width of each element (as measured in the parametric space!). Gaps are defined as an element with a T-joint on each side but lacking the meshline connecting these.
--   Attributes: maxAspectRatio, maxTjoints, closeGaps
--   Value: The scheme (fullspan, minspan, isotropic_function)
+The refinement scheme to use.
+
+Attributes: Options for post-processing the mesh.
+- _maxAspectRatio_ - Maximum aspect ratio, defined as the ratio of the height to width of each element (measured in the parametric space).
+- _maxTjoints_ - Maximum number of T-joints (hanging nodes) on an element. Mesh lines will be extended until all elements satisfy this.
+- _closeGaps_ - If _true_, gaps will be closed. Gaps are defined as an element with a T-joint on each side but lacking the mesh line connecting them.
+
+Value: The refinement scheme. The following are available (see the LR paper for a complete description):
+- _fullspan_ - This will refine all functions with support on an element.
+- _minspan_ - This will refine only one function.
+- _isotropic_function_ - This will ensure isotropic elements by refining a net for each refined basis function.
 
 |<img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-fullspan.png" width="300px"> | <img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-minspan.png" width="300px"> | <img src="https://github.com/OPM/IFEM/wiki/refinement-strategies-structuredmesh.png" width="300px"> |
 | :---: | :---: | :---: |
-| **Fullspan** | **Minspan** | **isotropic_function** |
+| **fullspan** | **minspan** | **isotropic_function** |
 
 Example:
 ``` xml
 <scheme>fullspan</scheme>
-<scheme maxAspectRatio="2.0" maxTjoints="1" closeGaps="True" value="minspan"/>
-<scheme maxTjoints="1" closeGaps="True" value="isotropic_function"/>
+<scheme maxAspectRatio="2.0" maxTjoints="1" closeGaps="true">minspan</scheme>
+<scheme maxTjoints="1" closeGaps="true">isotropic_function</scheme>
 ```
 
 ### use_norm
-Index of the element norm to use for refinement. Value 0 will use analytic solution (if present) and any other value, will use the projection technique listed in the postprocessing tag.
--   Attributes: None
--   Value: The index of the element norm to use.
+Index of the element norm to use for refinement. Value "0" will use analytic solution (if present), any other value will use the projection technique listed in the post-processing tag.
+
+Attributes: None
+
+Value: The index of the element norm to use.
 
 Example:
 ``` xml
-<use_norm>?</use_norm>
+<use_norm>1</use_norm>
 ```
 
 ### use_sub_norm
 Index of the element sub norm to use for refinement.
--   Attributes: None
--   Value: The index of the element subnorm to use.
+
+Attributes: None
+
+Value: The index of the element sub-norm to use.
 
 Example:
 ``` xml
-<use_sub_norm>?</use_sub_norm>
+<use_sub_norm>1</use_sub_norm>
 ```
