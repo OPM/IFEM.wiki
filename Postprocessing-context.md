@@ -32,6 +32,19 @@ Example:
 <stride>10</stride>
 ```
 
+&lt;restartstride&gt;
+--------
+The stride of the data serialization for restart.
+
+Attributes: None
+
+Value: The number of time steps _n_ between each serialization.
+
+Example:
+``` xml
+<restartstride>10</stride>
+```
+
 &lt;hdf5&gt;
 ------
 Use this to output to a HDF5 file.
@@ -45,6 +58,22 @@ Example:
 <hdf5/>
 <hdf5>foo.hdf5</hdf5>
 ```
+
+&lt;primarySolOnly&gt;
+--------------
+Use this to specify output of only primary solution variables to HDF5.
+
+Attributes: None
+
+Value: None
+
+&lt;saveNorms&gt;
+--------------
+Use this to specify output of element norms to HDF5, for applications performing norm integration.
+
+Attributes: None
+
+Value: None
 
 &lt;resultpoints&gt;
 --------------
