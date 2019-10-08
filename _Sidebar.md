@@ -11,6 +11,7 @@
   - [&lt;geometry&gt;](Geometry-context "wikilink")
   - [&lt;initialconditions&gt;](Initialconditions-context "wikilink")
   - [&lt;linearsolver&gt;](Linearsolver-context "wikilink")
+  - [&lt;newmarksolver&gt;](Newmarksolver-context "wikilink")
   - [&lt;nonlinearsolver&gt;](Nonlinearsolver-context "wikilink")
   - [&lt;postprocessing&gt;](Postprocessing-context "wikilink")
   - [&lt;restart&gt;](Restart-context "wikilink")
