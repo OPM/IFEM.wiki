@@ -2,6 +2,7 @@
 
 - [Home](. "wikilink") page
 - [People](People "wikilink")
+- [Publications](Publications "wikilink")
 - [General input format](General-input-format "wikilink")
   - [&lt;adaptive&gt;](Adaptive-context "wikilink")
   - [&lt;anasol&gt;](Anasol-context "wikilink")
