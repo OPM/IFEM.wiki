@@ -1,13 +1,13 @@
-The _geometry_ context
-======================
-
-The geometry context is for everything related to geometry definitions. The geometry can either
-be read from file, or generated. By default all application can generate a unit line/square/cube.
-The geometry generated can be controlled through a number of attributes.
+The geometry context is for everything related to geometry definitions.
+The geometry can either be read from a file, or generated.
+By default, all applications can generate a unit line/square/cube.
+The geometry generation can be controlled through a number of attributes.
 
 Attributes:
-- _rational_ - True to use a rational basis.
-- _X0_ - Lower left corner of geometry X0.
+- _dim_ - Number of parameter or spatial dimensions (1, 2 or 3). This will in general define which of the solution drivers (SIM1D, SIM2D or SIM3D) that will be used.
+- _rational_ - True to use a rational basis in the generated geometry.
+- _X0_ - Lower left corner of geometry, or first end point in 1D.
+- _X1_ - Second end point in 1D (unused in 2D and 3D).
 - _L_ - Length of line. Only used in 1D.
 - _scale_ - Scale for geometry
 - _Lx_, _Ly_, _Lz_ - Length in the respective directions.
@@ -31,11 +31,33 @@ Attributes:
 </geometry>
 ```
 
-### patchfile
-Use this to load a geometry from a .g2 file.
+### patch
+Use this to define simple patch geometries not covered by the geometry generators.
+The syntax follows the GoTools [g2-file](https://github.com/SINTEF-Geometry/GoTools/wiki/GoTools-g2-file-format) format.
+The line breaks are arbitrary, but each line has to be terminated with a `\`-character, _also the last line_.
 
--   Attributes: None
--   Value: The g2 file
+**Example:**
+``` xml
+  <patch>
+    200 1 0 0 2 0\
+    2 2 0 0 1 1\
+    2 2 0 0 1 1\
+    0.0 0.0\
+    1.0 0.0\
+    0.0 5.0\
+    2.0 5.0\
+  </patch>
+```
+
+### patches
+Same as &lt;patch&gt;, but typically used for multi-patch models.
+
+### patchfile
+Use this to load a geometry from a [.g2](https://github.com/SINTEF-Geometry/GoTools/wiki/GoTools-g2-file-format) file.
+
+Attributes: None
+
+Value: The g2 file name
 
 **Example:**
 ``` xml
@@ -43,10 +65,11 @@ Use this to load a geometry from a .g2 file.
 ```
 
 ### nodefile
-Use this to load node numbering from a .gno file. **Note: this is deprecated.**
+Use this to load node numbering from a `.gno` file. **Note: this is deprecated.**
 
--   Attributes: None
--   Value: The gno file
+Attributes: None
+
+Value: The gno file name
 
 **Example:**
 ``` xml
@@ -59,8 +82,11 @@ the available patches across a set of processors. You can specify this partition
 You can have several partitionings defined in your input file, the appropriate one will be chosen based
 on the available number of processes on runtime.
 
-- Attributes: procs, nperproc
-- Value: &lt;part&gt; tags or None
+Attributes:
+- _procs_ - Number of partitions
+- _nperproc_ - Number of patches per processor
+
+Value: &lt;part&gt; tags or None
 
 **Simple example:**
 ```xml
@@ -76,9 +102,13 @@ on the available number of processes on runtime.
 
 #### part
 A &lt;part&gt; tag specifies a part of a partitioning.
+
+Attributes:
 - _proc_ - Process this part is for.
 - _lower_ - First patch on this process.
 - _upper_ - Last patch on this process.
+
+Value: None
 
 **Example:**
 ``` xml
@@ -110,13 +140,13 @@ In the third example containing the keyword "graded" (or just "g"), the first nu
 In the fourth example containing the keyword "biased" (or just "b"), "), the first numerical value is the number of knot-insertions (for each existing knot-span) and the second value (\\alpha) is the bias ratio, i.e., the ratio of the last knot-span to the first knot-span; \(du_n = \alpha du_1\). The two last values are optional start and stop parameters (relative, in range \[0.0,1.0\]) for the biased refinement. Their default values are 0.0 and 1.0, respectively which implies the entire knot-span.
 
 ### raiseorder
-Use this to raise the order of your geometry definition (order elevation, or p-refinement).
+Use this to raise the order of your geometry definition (order-elevation, or p-refinement).
 
 Attributes:
-- _patch_ - Use this to order elevate a particular patch.
-- _lowerpatch_ - The lower patch number.
-- _upperpatch_ - The upper patch number.
-- _u_, _v_, _w_ - The number of orders to raise for the given direction.
+- _patch_ - Use this to order-elevate a particular patch.
+- _lowerpatch_ - The lower patch number.
+- _upperpatch_ - The upper patch number.
+- _u_, _v_, _w_ - The number of orders to raise for the given direction.
 
 Value: None
 
@@ -128,22 +158,25 @@ Value: None
 ### topologysets
 Use this to group topological entities. Used for applying boundary conditions, etc.
 
--   Attributes: None
--   Value: One or more &lt;set&gt; tags.
+Attributes: None
+
+Value: One or more &lt;set&gt; tags.
 
 #### set
 Attributes:
-- _name_ - The name of the topology set.
-- _type_ - The type of the topological entities in this group (face, edge, vertex).
-- _closure_ - Whether or not to include end points (closed, open).
+- _name_ - The name of the topology set.
+- _type_ - The type of the topological entities in this group (volume, face, edge, vertex, nodes, elements).
+- _closure_ - Whether or not to include end points (closed, open), only for sets of type volume, face and edge.
 
-Value: One or more &lt;item&gt; tags
+The _type_ attribute can also be surface, curve and point, which are synonyms to face, edge and vertex, respectively.
 
-#### item
+Value: One or several &lt;item&gt; tags.
+
+#### item
 Attributes:
-- _patch_ - The patch this entity exists on
+- _patch_ - The patch this entity exists on
 
-Value: Space separated list of entities (one indexed).
+Value: Space-separated list of entities (one-indexed).
 
 **Example:**
 ``` xml
@@ -157,10 +190,15 @@ Value: Space separated list of entities (one indexed).
   <set name="fixpoint" type="vertex">
     <item patch="1">1 2 3</item>
   </set>
+  <set name="extrapoints" type="nodes">
+    <item patch="1">5:10 15 20</item>
+  </set>
 </topologysets>
 ```
 
-The convention for the topology entities in 2D: ![The 2D topology entities](https://github.com/OPM/IFEM/wiki/2D-entities.png)
+The convention for the topology entities in 2D:
+
+![The 2D topology entities](https://github.com/OPM/IFEM/wiki/2D-entities.png)
 
 The convention for the topology entities in 3D:
 
@@ -178,11 +216,13 @@ The convention for the topology entities in 3D:
 
 ### topology
 Use this to define the topology of your patch blocks. A topology block consists of one or more &lt;connection&gt; tags.
-- Attributes: None
-- Values: &lt;connection&gt; tags
+
+Attributes: None
+
+Value: One or several &lt;connection&gt; tags.
 
 #### connection
-A connection tag has several attributes:
+Attributes:
 - _master_ - Patch ID for master in connection.
 - _midx_ - Index on master patch.
 - _slave_ - Patch id for slave in connection.
@@ -193,8 +233,7 @@ A connection tag has several attributes:
 - _dim_ - Dimensionality of connection. 0 for a vertex, 1 for a line, 2 for a face.
 - _orient_ - Orientation of connection. 0 or 1 in 2D, 0..7 in 3D.
 
-- Attributes: master, midx, slave, sidx, reverse, periodic, basis, dim, orient
-- Values: None
+Value: None
 
 **Example:**
 ```xml
@@ -203,5 +242,45 @@ A connection tag has several attributes:
 </topology>
 ```
 
+### periodic
+Use this to define periodic boundaries for patches, e.g., for circular patches.
+
+Attributes:
+- _patch_ - The patch this periodicity applies to.
+- _dir_ - The parametric direction of the periodic boundaries (1, 2, 3).
+
+Value: None
+
+### collapse
+Use this to define a degenerated boundary of a patch (2D and 3D only).
+
+Attributes:
+- _patch_ - The patch with the collapsed boundary.
+- _face_ - The patch boundary (in 3D) that should be collaped
+- _edge_ - The patch boundary (in 2D) that should be collaped, or the edge (in 3D) into which the face should be collapsed (if unspecified or zero the face will collapse into a point).
+
+Value: None
+
+### projection
+Use this to define a separate basis for the global L2-projection of result fields.
+By default, the projection will use the same basis as the geometry itself.
+
+Attributes: None
+
+Value: One &lt;patch&gt;, &lt;patches&gt; or &lt;patchfile&gt; tag describing the basis.
+
+### activation
+Use this to define the element activation time for time-dependent simulations.
+
+Attributes:
+- _patch_ - The patch this element activation applies to
+- _type_ - Type of element activation function (application-dependent)
+
+Value: A string defining the activation function (application-dependent, the default is an identity mapping, i.e., element number _iel_ is activated at time _iel_).
+
 ### triangular
 The existence of this tag enables the use of linear, triangular elements in 2D.
+
+Attributes: None
+
+Value: None
